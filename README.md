@@ -34,6 +34,10 @@ The app creates two helpers on first start: `input_boolean.lcd_display` (screen 
 
 Full documentation: [pi_lcd_dashboard/DOCS.md](pi_lcd_dashboard/DOCS.md).
 
+## 3D-printed rack case
+
+The [`case/`](case/) folder has a closed 10-inch 1U rack case: the screen in the middle of the front panel, the Pi 5, Zigbee dongle and RTC battery inside, an RJ45 keystone on the front and USB-C power and the antenna at the back. STL files for printing, STEP files for remixing.
+
 ## Requirements
 
 - Raspberry Pi 4 or 5 running Home Assistant OS (64-bit)
@@ -46,6 +50,7 @@ Full documentation: [pi_lcd_dashboard/DOCS.md](pi_lcd_dashboard/DOCS.md).
 repository.yaml            Home Assistant app repository metadata
 pi_lcd_dashboard/          The app (config, Dockerfile, run.sh, docs, icon)
 host/                      Optional early boot screen for the HAOS host (advanced)
+case/                      3D-printed 10-inch 1U rack case (STL, STEP)
 docs/images/               Screenshots rendered by the app itself
 ```
 

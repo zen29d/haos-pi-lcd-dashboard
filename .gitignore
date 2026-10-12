@@ -1,3 +1,14 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Case design sources and work in progress (only case/README.md, case/stl, case/step are published)
+case/case.py
+case/render.py
+case/out/
+case_v2/
+case_backup_v1_wide/
+
+# Raw camera photos
+*.HIF
+*.hif
