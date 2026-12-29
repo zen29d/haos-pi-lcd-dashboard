@@ -2,6 +2,8 @@
 
 A UniFi-style status screen for Home Assistant OS on a Waveshare 1.47" SPI LCD (ST7789V3, 320 × 172) wired to a Raspberry Pi.
 
+The Binary Panda build article [Giving Home Assistant a Face](https://binarypanda.me/posts/haos-pi-lcd-dashboard/) covers the display design, early-boot handoff, SPI constraints, and 3D-printed rack enclosure.
+
 ![HAOS Pi LCD Dashboard](docs/images/cover.png)
 
 It runs as a Home Assistant app (add-on), draws with Python and Pillow, and talks to Home Assistant through the Supervisor, so there is no token to create.
