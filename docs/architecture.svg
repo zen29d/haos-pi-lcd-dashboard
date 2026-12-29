@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">HAOS Pi LCD Dashboard architecture</title>
+  <desc id="desc">Home Assistant Core and Raspberry Pi host metrics feed the dashboard app. The app renders the System and Devices pages and writes them to the ST7789 display over SPI and GPIO. An optional host boot script owns the display before containers start, then hands it to the app.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <style>
+      .bg{fill:#0d1117}.zone{fill:#161b22;stroke:#30363d;stroke-width:2}.node{fill:#21262d;stroke:#484f58;stroke-width:2}.optional{fill:#17231f;stroke:#2dd4bf;stroke-width:2;stroke-dasharray:8 6}.title{fill:#f0f6fc;font:700 28px system-ui,sans-serif}.zone-title{fill:#8b949e;font:700 14px system-ui,sans-serif;letter-spacing:1px}.label{fill:#f0f6fc;font:700 18px system-ui,sans-serif}.small{fill:#b1bac4;font:14px system-ui,sans-serif}.note{fill:#8b949e;font:13px system-ui,sans-serif}.flow{fill:none;stroke:#58a6ff;stroke-width:3;marker-end:url(#arrow-blue)}.handoff{fill:none;stroke:#2dd4bf;stroke-width:3;marker-end:url(#arrow-teal)}.both{fill:none;stroke:#58a6ff;stroke-width:3;marker-start:url(#arrow-blue);marker-end:url(#arrow-blue)}
+    </style>
+  </defs>
+
+  <rect class="bg" width="1400" height="820" rx="18"/>
+  <text class="title" x="55" y="52">HAOS Pi LCD Dashboard: architecture and display ownership</text>
+
+  <rect class="zone" x="40" y="85" width="975" height="470" rx="16"/>
+  <text class="zone-title" x="70" y="120">HOME ASSISTANT OS ON RASPBERRY PI</text>
+
+  <rect class="node" x="80" y="160" width="260" height="125" rx="12"/>
+  <text class="label" x="210" y="199" text-anchor="middle">Home Assistant Core</text>
+  <text class="small" x="210" y="229" text-anchor="middle">States, registries, repairs,</text>
+  <text class="small" x="210" y="252" text-anchor="middle">updates and UI helpers</text>
+
+  <rect class="node" x="80" y="360" width="260" height="120" rx="12"/>
+  <text class="label" x="210" y="399" text-anchor="middle">Raspberry Pi host</text>
+  <text class="small" x="210" y="429" text-anchor="middle">CPU, memory, temperature,</text>
+  <text class="small" x="210" y="452" text-anchor="middle">network, uptime and load</text>
+
+  <rect class="node" x="465" y="160" width="310" height="320" rx="12"/>
+  <text class="label" x="620" y="199" text-anchor="middle">Dashboard app container</text>
+  <text class="small" x="620" y="231" text-anchor="middle">Supervisor token</text>
+  <text class="small" x="620" y="254" text-anchor="middle">REST + WebSocket polling</text>
+  <line x1="500" y1="276" x2="740" y2="276" stroke="#484f58"/>
+  <text class="small" x="620" y="310" text-anchor="middle">Groups devices and calculates</text>
+  <text class="small" x="620" y="333" text-anchor="middle">health, summaries and updates</text>
+  <line x1="500" y1="355" x2="740" y2="355" stroke="#484f58"/>
+  <text class="small" x="620" y="389" text-anchor="middle">Pillow renders 320 × 172 pages</text>
+  <text class="small" x="620" y="412" text-anchor="middle">and converts them to RGB565</text>
+  <text class="note" x="620" y="449" text-anchor="middle">No long-lived HA token required</text>
+
+  <rect class="node" x="830" y="215" width="145" height="205" rx="12"/>
+  <text class="label" x="902" y="253" text-anchor="middle">Linux devices</text>
+  <text class="small" x="902" y="288" text-anchor="middle">/dev/spidev0.0</text>
+  <text class="small" x="902" y="314" text-anchor="middle">/dev/gpiochip0</text>
+  <line x1="855" y1="337" x2="950" y2="337" stroke="#484f58"/>
+  <text class="small" x="902" y="368" text-anchor="middle">10 MHz SPI</text>
+  <text class="small" x="902" y="392" text-anchor="middle">DC · RST · BL</text>
+
+  <rect class="zone" x="1055" y="85" width="305" height="470" rx="16"/>
+  <text class="zone-title" x="1085" y="120">PHYSICAL DISPLAY</text>
+  <rect class="node" x="1095" y="205" width="225" height="225" rx="12"/>
+  <text class="label" x="1207" y="247" text-anchor="middle">Waveshare 1.47&quot;</text>
+  <text class="label" x="1207" y="274" text-anchor="middle">ST7789V3 LCD</text>
+  <text class="small" x="1207" y="315" text-anchor="middle">320 × 172 landscape</text>
+  <text class="small" x="1207" y="342" text-anchor="middle">System + Devices pages</text>
+  <text class="small" x="1207" y="369" text-anchor="middle">Boot + shutdown screens</text>
+  <text class="note" x="1207" y="405" text-anchor="middle">3.3 V logic</text>
+
+  <path class="both" d="M340 222H465"/>
+  <text class="note" x="402" y="207" text-anchor="middle">Supervisor proxy</text>
+  <path class="flow" d="M340 420H420Q445 420 465 400"/>
+  <text class="note" x="405" y="448" text-anchor="middle">/proc · /sys</text>
+  <path class="flow" d="M775 318H830"/>
+  <text class="note" x="802" y="301" text-anchor="middle">frames</text>
+  <path class="flow" d="M975 318H1095"/>
+  <text class="note" x="1035" y="301" text-anchor="middle">RGB565</text>
+
+  <rect class="optional" x="40" y="605" width="1320" height="165" rx="16"/>
+  <text class="zone-title" x="70" y="638">OPTIONAL EARLY-BOOT PATH</text>
+  <rect class="node" x="80" y="665" width="250" height="72" rx="10"/>
+  <text class="label" x="205" y="695" text-anchor="middle">udev + systemd</text>
+  <text class="small" x="205" y="720" text-anchor="middle">Starts when SPI appears</text>
+  <rect class="node" x="430" y="665" width="270" height="72" rx="10"/>
+  <text class="label" x="565" y="695" text-anchor="middle">Host boot script</text>
+  <text class="small" x="565" y="720" text-anchor="middle">Streams pre-rendered RGB565</text>
+  <rect class="node" x="800" y="665" width="250" height="72" rx="10"/>
+  <text class="label" x="925" y="695" text-anchor="middle">Dashboard app</text>
+  <text class="small" x="925" y="720" text-anchor="middle">Writes takeover signal</text>
+  <rect class="node" x="1150" y="665" width="170" height="72" rx="10"/>
+  <text class="label" x="1235" y="695" text-anchor="middle">LCD</text>
+  <text class="small" x="1235" y="720" text-anchor="middle">One owner at a time</text>
+
+  <path class="handoff" d="M330 701H430"/>
+  <path class="handoff" d="M800 720H735Q715 720 700 710"/>
+  <text class="note" x="750" y="697" text-anchor="middle">release GPIO</text>
+  <path class="handoff" d="M700 680Q900 645 1150 685"/>
+  <text class="note" x="925" y="651" text-anchor="middle">boot / final frame</text>
+  <text class="note" x="750" y="755" text-anchor="middle">At shutdown, systemd runs the host script again for Restarting or Safe to unplug.</text>
+</svg>

@@ -8,6 +8,12 @@ The Binary Panda build article [Giving Home Assistant a Face](https://binarypand
 
 It runs as a Home Assistant app (add-on), draws with Python and Pillow, and talks to Home Assistant through the Supervisor, so there is no token to create.
 
+## Architecture
+
+![HAOS Pi LCD Dashboard architecture: Home Assistant and host metrics feed the app, which renders to the SPI display; an optional host script owns the display during early boot and final shutdown.](docs/architecture.svg)
+
+The app reads Home Assistant state through the Supervisor proxy and host metrics from Linux. It renders both into RGB565 frames, then writes them to the ST7789V3 over SPI and GPIO. The optional host script owns the same display before containers start; a file-based handoff releases the GPIO lines when the app takes over.
+
 ## What it shows
 
 | | Advanced theme | Simple theme |
