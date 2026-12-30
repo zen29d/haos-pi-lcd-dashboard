@@ -4,13 +4,13 @@ A UniFi-style status screen for Home Assistant OS on a Waveshare 1.47" SPI LCD (
 
 The Binary Panda build article [Giving Home Assistant a Face](https://binarypanda.me/posts/haos-pi-lcd-dashboard/) covers the display design, early-boot handoff, SPI constraints, and 3D-printed rack enclosure.
 
-![HAOS Pi LCD Dashboard](docs/images/cover.png)
+![HAOS Pi LCD Dashboard](https://binarypanda.me/assets/images/haos_pi_lcd/cover.png)
 
 It runs as a Home Assistant app (add-on), draws with Python and Pillow, and talks to Home Assistant through the Supervisor, so there is no token to create.
 
 ## Architecture
 
-![HAOS Pi LCD Dashboard architecture: Home Assistant and host metrics feed the app, which renders to the SPI display; an optional host script owns the display during early boot and final shutdown.](docs/architecture.png)
+![HAOS Pi LCD Dashboard architecture: Home Assistant and host metrics feed the app, which renders to the SPI display; an optional host script owns the display during early boot and final shutdown.](https://binarypanda.me/assets/images/haos_pi_lcd/architecture.png)
 
 The app reads Home Assistant state through the Supervisor proxy and host metrics from Linux. It renders both into RGB565 frames, then writes them to the ST7789V3 over SPI and GPIO. The optional host script owns the same display before containers start; a file-based handoff releases the GPIO lines when the app takes over.
 
@@ -18,8 +18,8 @@ The app reads Home Assistant state through the Supervisor proxy and host metrics
 
 | | Advanced theme | Simple theme |
 | --- | --- | --- |
-| **System** | ![System, advanced](docs/images/system-advanced.png) | ![System, simple](docs/images/system-simple.png) |
-| **Devices** | ![Devices, advanced](docs/images/devices-advanced.png) | ![Devices, simple](docs/images/devices-simple.png) |
+| **System** | ![System, advanced](https://binarypanda.me/assets/images/haos_pi_lcd/system-advanced.png) | ![System, simple](https://binarypanda.me/assets/images/haos_pi_lcd/system-simple.png) |
+| **Devices** | ![Devices, advanced](https://binarypanda.me/assets/images/haos_pi_lcd/devices-advanced.png) | ![Devices, simple](https://binarypanda.me/assets/images/haos_pi_lcd/devices-simple.png) |
 
 - **System page**: CPU, memory and temperature, the host IP and link speed, uptime, load and RAM. The header badge reflects the health of the whole installation: Repairs (including Supervisor and OS issues), integrations that fail to load, and offline devices. A cyan ↑ badge counts every pending update (Core, OS, Supervisor, apps, HACS, device firmware).
 - **Devices page**: every physical device in Home Assistant, across Zigbee, Matter, Thread, Wi‑Fi and MQTT, grouped into Lights, Power, Climate, Air, Servers, Motion (and optionally Phones), with one useful summary per group.
