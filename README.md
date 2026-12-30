@@ -10,7 +10,7 @@ It runs as a Home Assistant app (add-on), draws with Python and Pillow, and talk
 
 ## Architecture
 
-![HAOS Pi LCD Dashboard architecture: Home Assistant and host metrics feed the app, which renders to the SPI display; an optional host script owns the display during early boot and final shutdown.](docs/architecture.svg)
+![HAOS Pi LCD Dashboard architecture: Home Assistant and host metrics feed the app, which renders to the SPI display; an optional host script owns the display during early boot and final shutdown.](docs/architecture.png)
 
 The app reads Home Assistant state through the Supervisor proxy and host metrics from Linux. It renders both into RGB565 frames, then writes them to the ST7789V3 over SPI and GPIO. The optional host script owns the same display before containers start; a file-based handoff releases the GPIO lines when the app takes over.
 
